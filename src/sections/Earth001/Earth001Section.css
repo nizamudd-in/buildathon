@@ -1,0 +1,251 @@
+/* ============================================================
+   EARTH-001 SECTION — 03
+   Cyberpunk city environment (dark blue, purple, cyan, magenta)
+   ============================================================ */
+
+.earth001 {
+  position: relative;
+  min-height: 100vh;
+  padding: clamp(60px, 10vh, 120px) 0;
+  background: #060814;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+}
+
+.earth001-bg {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-background);
+  pointer-events: none;
+}
+
+.earth001-bg__grid {
+  position: absolute;
+  inset: 0;
+  background-size: 50px 50px;
+  background-image:
+    linear-gradient(to right, rgba(99, 200, 214, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(171, 71, 188, 0.05) 1px, transparent 1px);
+}
+
+.earth001-bg__neon-blue {
+  position: absolute;
+  top: 10%;
+  left: 5%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(99, 200, 214, 0.18) 0%, transparent 65%);
+  mix-blend-mode: screen;
+}
+
+.earth001-bg__neon-purple {
+  position: absolute;
+  bottom: 10%;
+  right: 15%;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(171, 71, 188, 0.22) 0%, transparent 65%);
+  mix-blend-mode: screen;
+}
+
+.earth001-bg__glow-crimson {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px;
+  height: 600px;
+  background: radial-gradient(ellipse, rgba(215, 25, 32, 0.12) 0%, transparent 70%);
+  mix-blend-mode: screen;
+}
+
+/* ---------- Network ---------- */
+
+.earth001-network {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-web);
+  pointer-events: none;
+}
+
+/* ---------- Title ---------- */
+
+.earth001-title-wrap {
+  position: absolute;
+  top: 15%;
+  right: 4%;
+  z-index: var(--z-environment);
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.earth001-title {
+  font-size: clamp(80px, 16vw, 240px);
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(171, 71, 188, 0.4);
+  text-shadow: 0 0 40px rgba(99, 200, 214, 0.3);
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Content ---------- */
+
+.earth001-content {
+  position: relative;
+  z-index: var(--z-content);
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 0 var(--page-margin);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 6vh, 64px);
+}
+
+.earth001-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.earth001-label {
+  color: #63c8d6;
+  font-size: var(--fs-technical);
+  letter-spacing: 0.15em;
+}
+
+.earth001-heading {
+  font-size: clamp(36px, 5.5vw, 80px);
+  color: var(--color-white);
+  line-height: 1.05;
+}
+
+.earth001-heading span {
+  color: #63c8d6;
+  text-shadow: 0 0 20px rgba(99, 200, 214, 0.5);
+}
+
+/* ---------- Team Cards ---------- */
+
+.earth001-team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  max-width: 1100px;
+}
+
+.earth001-card {
+  background: rgba(10, 14, 30, 0.75);
+  border: 1px solid rgba(99, 200, 214, 0.25);
+  border-radius: 6px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 0 15px rgba(99, 200, 214, 0.05);
+  transition: transform var(--duration-ui) ease, border-color var(--duration-ui) ease, box-shadow var(--duration-ui) ease;
+}
+
+.earth001-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  border-color: rgba(99, 200, 214, 0.6);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(99, 200, 214, 0.25);
+}
+
+.earth001-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.earth001-card__icon {
+  font-size: 22px;
+}
+
+.earth001-card__tag {
+  font-size: 13px;
+  color: #63c8d6;
+  letter-spacing: 0.1em;
+}
+
+.earth001-card__sub {
+  font-size: 11px;
+  color: var(--color-white-muted);
+}
+
+.earth001-card__avatar {
+  height: 60px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed rgba(99, 200, 214, 0.2);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.earth001-card__placeholder-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(99, 200, 214, 0.2);
+}
+
+.earth001-card__btn {
+  font-size: 11px;
+  color: #63c8d6;
+  background: rgba(99, 200, 214, 0.1);
+  border: 1px solid rgba(99, 200, 214, 0.3);
+  border-radius: 3px;
+  padding: 8px 12px;
+  transition: background var(--duration-ui) ease, border-color var(--duration-ui) ease, color var(--duration-ui) ease;
+}
+
+.earth001-card__btn:hover {
+  background: #63c8d6;
+  color: #060814;
+}
+
+/* ---------- HUD Tags ---------- */
+
+.earth001-hud-tags {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.hud-tag {
+  font-size: 11px;
+  color: var(--color-white-muted);
+  background: rgba(171, 71, 188, 0.1);
+  border: 1px solid rgba(171, 71, 188, 0.3);
+  padding: 6px 14px;
+  border-radius: 20px;
+}
+
+/* ---------- Character ---------- */
+
+.earth001-character {
+  position: absolute;
+  right: clamp(10px, 3vw, 60px);
+  bottom: 0;
+  z-index: var(--z-character);
+  width: clamp(240px, 28vw, 480px);
+  pointer-events: none;
+}
+
+.earth001-character__img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 35px rgba(99, 200, 214, 0.35));
+}
+
+@media (max-width: 1024px) {
+  .earth001-character {
+    opacity: 0.3;
+  }
+}

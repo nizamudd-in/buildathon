@@ -1,0 +1,52 @@
+<svg
+  viewBox="0 0 200 200"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <radialGradient id="introGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF2A32" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#FF2A32" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <circle cx="100" cy="100" r="70" fill="url(#introGlow)" />
+
+  <!-- concentric web rings -->
+  <g stroke="#D71920" stroke-opacity="0.8" stroke-width="1">
+    <path class="intro-ring" d="M100,58 L128,72 L138,100 L128,128 L100,142 L72,128 L62,100 L72,72 Z" pathLength="1" />
+    <path class="intro-ring" d="M100,34 L148,52 L166,100 L148,148 L100,166 L52,148 L34,100 L52,52 Z" pathLength="1" />
+  </g>
+
+  <!-- radiating spokes -->
+  <g stroke="#666666" stroke-opacity="0.5" stroke-width="0.75">
+    <path class="intro-spoke" d="M100,100 L100,20" pathLength="1" />
+    <path class="intro-spoke" d="M100,100 L100,180" pathLength="1" />
+    <path class="intro-spoke" d="M100,100 L20,100" pathLength="1" />
+    <path class="intro-spoke" d="M100,100 L180,100" pathLength="1" />
+    <path class="intro-spoke" d="M100,100 L43,43" pathLength="1" />
+    <path class="intro-spoke" d="M100,100 L157,157" pathLength="1" />
+    <path class="intro-spoke" d="M100,100 L43,157" pathLength="1" />
+    <path class="intro-spoke" d="M100,100 L157,43" pathLength="1" />
+  </g>
+
+  <!-- abstract spider mark -->
+  <g class="intro-spider" fill="#F5F5F5">
+    <ellipse cx="100" cy="106" rx="9" ry="12" />
+    <ellipse cx="100" cy="90" rx="6" ry="7" />
+  </g>
+  <g class="intro-spider" stroke="#F5F5F5" stroke-width="1.5" stroke-linecap="round">
+    <path d="M92,100 L74,90" />
+    <path d="M91,106 L70,104" />
+    <path d="M92,113 L72,120" />
+    <path d="M96,118 L84,134" />
+    <path d="M108,100 L126,90" />
+    <path d="M109,106 L130,104" />
+    <path d="M108,113 L128,120" />
+    <path d="M104,118 L116,134" />
+  </g>
+
+  <circle class="web-node" cx="100" cy="100" r="3" fill="#FF2A32" />
+</svg>

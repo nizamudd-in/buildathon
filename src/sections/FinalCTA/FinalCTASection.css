@@ -1,0 +1,140 @@
+/* ============================================================
+   FINAL CTA SECTION
+   Cinematic finale with No Way Home Spider-Man character
+   ============================================================ */
+
+.final-cta {
+  position: relative;
+  min-height: 80vh;
+  padding: clamp(80px, 12vh, 160px) 0;
+  background: #050505;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+}
+
+.final-cta-bg {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-background);
+  pointer-events: none;
+}
+
+.final-cta-bg__gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 90% 70% at 30% 50%, rgba(101, 9, 12, 0.4) 0%, transparent 65%),
+    linear-gradient(180deg, #050505 0%, #0c0304 50%, #050505 100%);
+}
+
+.final-cta-bg__glow {
+  position: absolute;
+  top: 50%;
+  left: 30%;
+  transform: translate(-50%, -50%);
+  width: 800px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(255, 42, 50, 0.2) 0%, transparent 65%);
+  mix-blend-mode: screen;
+}
+
+/* ---------- Content ---------- */
+
+.final-cta-inner {
+  position: relative;
+  z-index: var(--z-content);
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 0 var(--page-margin);
+}
+
+.final-cta-content {
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 2.5vh, 28px);
+}
+
+.final-cta-label {
+  color: var(--color-red-primary);
+  font-size: var(--fs-technical);
+  letter-spacing: 0.2em;
+}
+
+.final-cta-heading {
+  font-size: clamp(40px, 7vw, 110px);
+  color: var(--color-white);
+  line-height: 0.95;
+  text-shadow: 0 0 60px rgba(215, 25, 32, 0.4);
+}
+
+.final-cta-sub {
+  font-size: clamp(16px, 1.5vw, 22px);
+  color: var(--color-white-muted);
+  max-width: 600px;
+}
+
+.final-cta-action-wrap {
+  margin-top: 12px;
+}
+
+.final-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 42px;
+  background: var(--color-red-primary);
+  color: var(--color-white);
+  border-radius: 4px;
+  font-size: clamp(14px, 1.2vw, 16px);
+  letter-spacing: 0.12em;
+  transition: background var(--duration-ui) ease, transform var(--duration-ui) ease, box-shadow var(--duration-ui) ease;
+}
+
+.final-cta-btn:hover {
+  background: var(--color-red-bright);
+  transform: scale(1.04);
+  box-shadow: 0 0 40px rgba(255, 42, 50, 0.6);
+}
+
+.final-cta-btn__arrow {
+  transition: transform var(--duration-ui) ease;
+}
+
+.final-cta-btn:hover .final-cta-btn__arrow {
+  transform: translateX(6px);
+}
+
+.final-cta-meta {
+  font-size: 11px;
+  color: var(--color-gray-technical);
+  letter-spacing: 0.15em;
+  margin-top: 20px;
+}
+
+/* ---------- Character ---------- */
+
+.final-cta-character {
+  position: absolute;
+  right: clamp(10px, 4vw, 80px);
+  bottom: 0;
+  z-index: var(--z-character);
+  width: clamp(260px, 32vw, 540px);
+  pointer-events: none;
+}
+
+.final-cta-character__img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 45px rgba(215, 25, 32, 0.45));
+}
+
+@media (max-width: 1024px) {
+  .final-cta-character {
+    opacity: 0.35;
+  }
+}

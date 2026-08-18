@@ -1,0 +1,154 @@
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-navigation);
+  background: linear-gradient(to bottom, rgba(5, 5, 5, 0.75), transparent);
+  backdrop-filter: blur(6px);
+  /* Revealed only once the Hero entrance timeline calls onNavReveal —
+     visibility:hidden also keeps it out of the tab order during the intro. */
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.nav__inner {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: clamp(14px, 2.2vh, 24px) var(--page-margin);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.nav__brand {
+  font-size: clamp(16px, 1.6vw, 22px);
+  color: var(--color-white);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.nav__center {
+  display: flex;
+  gap: clamp(18px, 2.4vw, 36px);
+}
+
+.nav-item {
+  font-size: var(--fs-nav);
+  color: var(--color-white-muted);
+  transition: color var(--duration-ui) ease, opacity var(--duration-ui) ease;
+  white-space: nowrap;
+}
+
+.nav-item:hover,
+.nav-item:focus-visible {
+  color: var(--color-white);
+}
+
+.nav-item--active {
+  color: var(--color-red-bright);
+}
+
+.nav__right {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.6vw, 20px);
+}
+
+.nav__login {
+  font-size: var(--fs-nav);
+  color: var(--color-white-muted);
+  transition: color var(--duration-ui) ease;
+}
+
+.nav__login:hover,
+.nav__login:focus-visible {
+  color: var(--color-white);
+}
+
+.nav__register {
+  font-size: var(--fs-button);
+  color: var(--color-white);
+  background: var(--color-red-primary);
+  padding: 9px 18px;
+  border-radius: 3px;
+  transition: transform var(--duration-ui) ease, background var(--duration-ui) ease;
+}
+
+.nav__register:hover,
+.nav__register:focus-visible {
+  background: var(--color-red-bright);
+  transform: scale(1.03);
+}
+
+.nav__toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 32px;
+  height: 32px;
+}
+
+.nav__toggle span {
+  display: block;
+  height: 1.5px;
+  background: var(--color-white);
+  transition: transform var(--duration-ui) ease, opacity var(--duration-ui) ease;
+}
+
+.nav__toggle[aria-expanded="true"] span:first-child {
+  transform: translateY(3.25px) rotate(45deg);
+}
+
+.nav__toggle[aria-expanded="true"] span:last-child {
+  transform: translateY(-3.25px) rotate(-45deg);
+}
+
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-navigation) - 1);
+  background: rgba(5, 5, 5, 0.98);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity var(--duration-ui) ease, transform var(--duration-ui) ease,
+    visibility var(--duration-ui);
+}
+
+.mobile-menu--open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.mobile-menu__nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.mobile-menu__nav .nav-item,
+.mobile-menu__login {
+  font-size: clamp(16px, 4vw, 22px);
+  color: var(--color-white);
+}
+
+@media (max-width: 768px) {
+  .nav__center,
+  .nav__login,
+  .nav__register {
+    display: none;
+  }
+
+  .nav__toggle {
+    display: flex;
+  }
+}

@@ -1,0 +1,344 @@
+/* ============================================================
+   MISSION SECTION — 01
+   Dark crimson cinematic, full-viewport, pinned
+   ============================================================ */
+
+.mission {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: var(--color-bg-primary);
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+}
+
+/* ---------- background ---------- */
+
+.mission-bg {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-background);
+  opacity: 0;
+}
+
+.mission-bg__gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 90% 70% at 60% 50%, #3a0508 0%, #1a0203 40%, #050505 75%),
+    linear-gradient(180deg, #050505 0%, #0d0203 50%, #050505 100%);
+}
+
+.mission-bg__glow {
+  position: absolute;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.mission-bg__glow--left {
+  width: 600px;
+  height: 600px;
+  left: -100px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: radial-gradient(circle, rgba(103, 9, 12, 0.55) 0%, transparent 70%);
+}
+
+.mission-bg__glow--center {
+  width: 900px;
+  height: 700px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse, rgba(183, 10, 16, 0.3) 0%, transparent 65%);
+}
+
+/* ---------- particles ---------- */
+
+.mission-particles {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-atmosphere);
+  pointer-events: none;
+}
+
+.mission-particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: rgba(215, 25, 32, 0.6);
+  animation: missionParticleDrift 6s ease-in-out infinite alternate;
+}
+
+@keyframes missionParticleDrift {
+  0% { opacity: 0.2; transform: translateY(0px); }
+  100% { opacity: 0.7; transform: translateY(-12px); }
+}
+
+/* ---------- web SVG ---------- */
+
+.mission-web {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-web);
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* ---------- HUD SVG ---------- */
+
+.mission-hud {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-hud);
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* ---------- GIANT 01 ---------- */
+
+.mission-giant01 {
+  position: absolute;
+  z-index: var(--z-environment);
+  /* centered, behind content */
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0;
+  /* partial overlap: clipped at edges */
+  overflow: hidden;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.mission-giant01__text {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(300px, 42vw, 680px);
+  line-height: 0.85;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(215, 25, 32, 0.22);
+  letter-spacing: -0.04em;
+  user-select: none;
+  /* bleed past container on purpose */
+  white-space: nowrap;
+}
+
+@supports not (-webkit-text-stroke: 1px) {
+  .mission-giant01__text {
+    color: rgba(215, 25, 32, 0.08);
+  }
+}
+
+/* ---------- Spider-Man character ---------- */
+
+.mission-character {
+  position: absolute;
+  z-index: var(--z-character);
+  right: clamp(20px, 5vw, 100px);
+  bottom: 0;
+  width: clamp(200px, 28vw, 460px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+
+.mission-character__img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(0 0 40px rgba(215, 25, 32, 0.4));
+}
+
+/* ---------- main content ---------- */
+
+.mission-content {
+  position: relative;
+  z-index: var(--z-content);
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 0 var(--page-margin);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 2.4vh, 32px);
+  /* top-center composition */
+  align-items: center;
+  text-align: center;
+}
+
+.mission-label {
+  font-size: var(--fs-technical);
+  color: var(--color-red-primary);
+  letter-spacing: 0.2em;
+  align-self: flex-start;
+}
+
+.mission-heading {
+  font-size: clamp(48px, 9vw, 140px);
+  color: var(--color-white);
+  text-shadow: 0 0 80px rgba(215, 25, 32, 0.4);
+  letter-spacing: -0.01em;
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+}
+
+/* ---- statement lines ---- */
+
+.mission-statements {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.5vh, 20px);
+  width: 100%;
+  position: relative;
+}
+
+@media (min-width: 900px) {
+  .mission-statements {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0;
+  }
+}
+
+.mission-line {
+  font-size: clamp(24px, 3.8vw, 60px);
+  color: var(--color-white);
+  opacity: 0;
+  font-style: italic;
+}
+
+.mission-line--left {
+  text-align: left;
+}
+
+.mission-line--right {
+  text-align: right;
+}
+
+/* ---- CTA ---- */
+
+.mission-cta-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+}
+
+.mission-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 36px;
+  background: var(--color-red-primary);
+  color: var(--color-white);
+  border-radius: 3px;
+  font-size: clamp(13px, 1vw, 15px);
+  letter-spacing: 0.12em;
+  transition: background var(--duration-ui) ease, transform var(--duration-ui) ease,
+    box-shadow var(--duration-ui) ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.mission-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent);
+  opacity: 0;
+  transition: opacity var(--duration-ui) ease;
+}
+
+.mission-cta:hover,
+.mission-cta:focus-visible {
+  background: var(--color-red-bright);
+  transform: scale(1.03);
+  box-shadow: 0 0 30px rgba(215, 25, 32, 0.6);
+}
+
+.mission-cta:hover::before,
+.mission-cta:focus-visible::before {
+  opacity: 1;
+}
+
+.mission-cta__arrow {
+  display: inline-block;
+  transition: transform var(--duration-ui) ease;
+}
+
+.mission-cta:hover .mission-cta__arrow,
+.mission-cta:focus-visible .mission-cta__arrow {
+  transform: translateX(6px);
+}
+
+.mission-cta-meta {
+  font-size: var(--fs-technical);
+  color: var(--color-gray-technical);
+  letter-spacing: 0.15em;
+  font-size: 10px;
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 768px) {
+  .mission-giant01__text {
+    font-size: clamp(180px, 55vw, 300px);
+  }
+
+  .mission-character {
+    width: clamp(120px, 40vw, 240px);
+    right: 10px;
+  }
+
+  .mission-line {
+    font-size: clamp(18px, 5.5vw, 36px);
+  }
+
+  .mission-statements {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .mission-character {
+    opacity: 0.4 !important;
+    width: 160px;
+  }
+}
+
+/* ---------- reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .mission-particle {
+    animation: none;
+  }
+
+  .mission-bg,
+  .mission-web,
+  .mission-hud,
+  .mission-giant01,
+  .mission-character,
+  .mission-heading,
+  .mission-line,
+  .mission-cta-wrap {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

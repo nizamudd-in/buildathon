@@ -1,0 +1,217 @@
+/* ============================================================
+   PRIZES SECTION
+   Mission reward panels & registration fee banner
+   ============================================================ */
+
+.prizes {
+  position: relative;
+  min-height: 90vh;
+  padding: clamp(60px, 10vh, 120px) 0;
+  background: #050505;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+}
+
+.prizes-bg {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-background);
+  pointer-events: none;
+}
+
+.prizes-bg__gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 50%, rgba(101, 9, 12, 0.3) 0%, transparent 70%),
+    linear-gradient(180deg, #08080a 0%, #050505 50%, #08080a 100%);
+}
+
+.prizes-bg__glow {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 700px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(215, 25, 32, 0.15) 0%, transparent 65%);
+  mix-blend-mode: screen;
+}
+
+/* ---------- Content ---------- */
+
+.prizes-inner {
+  position: relative;
+  z-index: var(--z-content);
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 0 var(--page-margin);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px, 6vh, 80px);
+}
+
+.prizes-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.prizes-label {
+  color: var(--color-red-primary);
+  font-size: var(--fs-technical);
+  letter-spacing: 0.15em;
+}
+
+.prizes-heading {
+  font-size: clamp(36px, 6vw, 90px);
+  color: var(--color-white);
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Cards Grid ---------- */
+
+.prizes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(20px, 3vw, 36px);
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .prizes-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.prize-card {
+  position: relative;
+  background: rgba(14, 14, 18, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  padding: clamp(30px, 4vw, 48px) 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  transition: transform var(--duration-ui) ease, border-color var(--duration-ui) ease, box-shadow var(--duration-ui) ease;
+}
+
+.prize-card--rank-1 {
+  border-color: rgba(215, 25, 32, 0.6);
+  box-shadow: 0 15px 50px rgba(215, 25, 32, 0.25);
+  transform: scale(1.05);
+}
+
+@media (max-width: 900px) {
+  .prize-card--rank-1 {
+    transform: none;
+  }
+}
+
+.prize-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  border-color: var(--color-red-bright);
+  box-shadow: 0 20px 60px rgba(215, 25, 32, 0.35);
+}
+
+.prize-card__badge {
+  font-size: 11px;
+  color: var(--color-red-bright);
+  letter-spacing: 0.15em;
+}
+
+.prize-card__amount {
+  font-size: clamp(48px, 6vw, 84px);
+  color: var(--color-white);
+  text-shadow: 0 0 30px rgba(215, 25, 32, 0.5);
+  letter-spacing: -0.02em;
+}
+
+.prize-card__label {
+  font-size: var(--fs-technical);
+  color: var(--color-gray-technical);
+  letter-spacing: 0.12em;
+}
+
+.prize-card__hud {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-color: rgba(215, 25, 32, 0.5);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.prize-card__hud--tl {
+  top: 8px;
+  left: 8px;
+  border-width: 1px 0 0 1px;
+}
+
+.prize-card__hud--br {
+  bottom: 8px;
+  right: 8px;
+  border-width: 0 1px 1px 0;
+}
+
+/* ---------- Registration Fee Banner ---------- */
+
+.prizes-fee-banner {
+  background: rgba(20, 10, 12, 0.9);
+  border: 1px solid rgba(215, 25, 32, 0.4);
+  border-radius: 6px;
+  padding: clamp(24px, 3vw, 36px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  backdrop-filter: blur(10px);
+}
+
+@media (max-width: 768px) {
+  .prizes-fee-banner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+.prizes-fee-title {
+  font-size: clamp(22px, 3vw, 36px);
+  color: var(--color-white);
+}
+
+.prizes-fee-amount {
+  font-size: 13px;
+  color: var(--color-white-muted);
+  margin-top: 4px;
+}
+
+.prizes-fee-amount .highlight {
+  color: var(--color-red-bright);
+  font-weight: 600;
+}
+
+.prizes-cta {
+  padding: 14px 28px;
+  background: var(--color-red-primary);
+  color: var(--color-white);
+  border-radius: 3px;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  transition: background var(--duration-ui) ease, transform var(--duration-ui) ease;
+  white-space: nowrap;
+}
+
+.prizes-cta:hover {
+  background: var(--color-red-bright);
+  transform: scale(1.04);
+}

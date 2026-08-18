@@ -1,0 +1,33 @@
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-overlay) + 1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #000000; /* Deep black background */
+  opacity: 1;
+  transition: opacity 0.3s ease;
+  overflow: hidden;
+}
+
+.loading-screen--hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Styling for the container */
+#loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Styling for the changing logos */
+#spider-symbol {
+  max-width: 350px; /* Adjusted slightly larger for the high-res images */
+  height: auto;
+  max-height: 80vh; /* Prevents taller logos from stretching off-screen */
+  object-fit: contain;
+  will-change: src; /* Optimizes performance during rapid image swapping */
+}

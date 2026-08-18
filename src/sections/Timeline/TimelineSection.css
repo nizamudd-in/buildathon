@@ -1,0 +1,202 @@
+/* ============================================================
+   TIMELINE SECTION — 04
+   Dark technical terminal style, vertical stage progress
+   ============================================================ */
+
+.timeline {
+  position: relative;
+  min-height: 100vh;
+  padding: clamp(60px, 10vh, 120px) 0;
+  background: #08080a;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.timeline-bg {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-background);
+  pointer-events: none;
+}
+
+.timeline-bg__gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 30%, rgba(101, 9, 12, 0.2) 0%, transparent 65%),
+    linear-gradient(180deg, #050505 0%, #08080a 50%, #050505 100%);
+}
+
+.timeline-code {
+  position: absolute;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.12);
+  line-height: 1.6;
+  pointer-events: none;
+  user-select: none;
+}
+
+.timeline-code--left {
+  top: 15%;
+  left: 3%;
+}
+
+.timeline-code--right {
+  top: 25%;
+  right: 3%;
+}
+
+@media (max-width: 1024px) {
+  .timeline-code {
+    display: none;
+  }
+}
+
+/* ---------- Content ---------- */
+
+.timeline-inner {
+  position: relative;
+  z-index: var(--z-content);
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 0 var(--page-margin);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px, 6vh, 80px);
+}
+
+.timeline-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.timeline-label {
+  color: var(--color-red-primary);
+  font-size: var(--fs-technical);
+  letter-spacing: 0.15em;
+}
+
+.timeline-heading {
+  font-size: clamp(36px, 6vw, 90px);
+  color: var(--color-white);
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Tree Structure ---------- */
+
+.timeline-tree {
+  position: relative;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.timeline-line-svg {
+  position: absolute;
+  top: 30px;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: calc(100% - 60px);
+}
+
+.timeline-stages {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+  width: 100%;
+}
+
+.timeline-stage {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  position: relative;
+}
+
+.timeline-stage:nth-child(even) {
+  flex-direction: row-reverse;
+}
+
+.timeline-node {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--color-red-primary);
+  background: #08080a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 15px rgba(215, 25, 32, 0.4);
+  z-index: 2;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.timeline-node__inner {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-red-bright);
+}
+
+.timeline-stage--active .timeline-node {
+  box-shadow: 0 0 25px rgba(255, 42, 50, 0.8);
+  border-color: var(--color-red-bright);
+}
+
+.timeline-stage__info {
+  width: calc(50% - 40px);
+  background: rgba(18, 18, 22, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  padding: 16px 24px;
+  backdrop-filter: blur(8px);
+}
+
+.timeline-stage:nth-child(odd) .timeline-stage__info {
+  text-align: right;
+}
+
+.timeline-stage:nth-child(even) .timeline-stage__info {
+  text-align: left;
+}
+
+.timeline-stage__title {
+  font-size: clamp(22px, 2.5vw, 32px);
+  color: var(--color-white);
+}
+
+.timeline-stage__sub {
+  font-size: 11px;
+  color: var(--color-gray-technical);
+  margin-top: 4px;
+}
+
+/* ---------- Character ---------- */
+
+.timeline-character {
+  position: absolute;
+  left: clamp(10px, 3vw, 50px);
+  bottom: 10%;
+  z-index: var(--z-character);
+  width: clamp(180px, 20vw, 340px);
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.timeline-character__img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 20px rgba(215, 25, 32, 0.3));
+}
