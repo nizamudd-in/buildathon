@@ -1,0 +1,133 @@
+.success-page {
+  position: relative;
+  min-height: 100vh;
+  background: #050505;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px var(--page-margin);
+}
+
+.success-page--loading {
+  color: var(--color-white-muted);
+}
+
+.success-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 40%, #1a0507 0%, #050505 70%);
+  opacity: 0;
+}
+
+.success-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(70vw, 900px);
+  height: min(70vw, 900px);
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255, 42, 50, 0.2) 0%, transparent 65%);
+  opacity: 0;
+}
+
+.success-web {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: min(110vw, 1100px);
+  height: auto;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Kept well behind the text (opacity + blur) so it reads as ambient
+   atmosphere rather than lines crossing through the heading. */
+.success-web path {
+  filter: blur(0.5px);
+}
+
+.success-content {
+  position: relative;
+  z-index: 2;
+  max-width: 520px;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.success-heading {
+  font-size: clamp(30px, 5vw, 58px);
+  line-height: 1.08;
+  color: var(--color-white);
+}
+
+.success-brand {
+  color: var(--color-red-bright);
+  font-size: var(--fs-technical);
+  letter-spacing: 0.15em;
+}
+
+.success-regid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 28px;
+  border: 1px solid rgba(215, 25, 32, 0.4);
+  background: rgba(215, 25, 32, 0.06);
+}
+
+.success-regid span:first-child {
+  color: var(--color-white-muted);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.success-regid__value {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3.4vw, 36px);
+  color: var(--color-white);
+  letter-spacing: 0.02em;
+}
+
+.success-details {
+  width: 100%;
+  max-width: 380px;
+}
+
+.success-details__paid {
+  color: #4caf50;
+  font-weight: 600;
+}
+
+.success-email {
+  color: var(--color-white-muted);
+  font-size: var(--fs-small);
+  line-height: 1.6;
+}
+
+.success-cta {
+  display: inline-block;
+  text-decoration: none;
+  width: auto;
+  padding: 14px 32px;
+  margin-top: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .success-bg,
+  .success-glow,
+  .success-web,
+  .success-heading,
+  .success-regid,
+  .success-details,
+  .success-email,
+  .success-cta {
+    opacity: 1;
+  }
+}

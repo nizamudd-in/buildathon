@@ -17,13 +17,7 @@ import "./HeroSection.css";
  * video→Hero cinematic transition before this component's own entrance
  * timeline ever runs. See animations/introSequence.js and animations/hero.js.
  */
-export default function HeroSection({
-  sectionRef,
-  backgroundRef,
-  ready,
-  onPlaceholderAction,
-  onNavReveal,
-}) {
+export default function HeroSection({ sectionRef, backgroundRef, ready, onNavReveal }) {
   const characterRef = useRef(null);
   const webRootRef = useRef(null);
   const webPrimaryRefs = useRef([]);
@@ -84,11 +78,7 @@ export default function HeroSection({
             year={hero.year}
             tagline={hero.tagline}
           />
-          <HeroCTA
-            ctaRef={ctaRef}
-            label={hero.primaryCTA}
-            onClick={() => onPlaceholderAction(`${hero.primaryCTA} opens soon`)}
-          />
+          <HeroCTA ctaRef={ctaRef} label={hero.primaryCTA} to="/register" />
         </div>
       </div>
     </section>

@@ -1,0 +1,306 @@
+.register-page {
+  position: relative;
+  min-height: 100vh;
+  background: var(--color-bg-primary);
+  overflow: hidden;
+  padding-bottom: 80px;
+}
+
+.register-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.register-bg__gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 82% 12%, var(--color-red-deep) 0%, transparent 60%),
+    linear-gradient(180deg, #050505 0%, #0b0b0b 45%, #050505 100%);
+}
+
+.register-web {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(50vw, 640px);
+  height: auto;
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Character stays confined to the top-right corner, well clear of the
+   panel's column so it never overlaps interactive form elements. */
+.register-character {
+  position: absolute;
+  top: -4vh;
+  right: -2vw;
+  width: min(38vw, 460px);
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.register-character__img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.6));
+}
+
+.register-content {
+  position: relative;
+  z-index: 2;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: clamp(80px, 10vh, 120px) var(--page-margin) 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.register-header {
+  text-align: center;
+  max-width: 640px;
+  margin-bottom: clamp(32px, 5vh, 56px);
+}
+
+.register-header__brand {
+  display: inline-block;
+  font-size: clamp(18px, 1.8vw, 24px);
+  color: var(--color-white-muted);
+  margin-bottom: 20px;
+  transition: color var(--duration-ui) ease;
+}
+
+.register-header__brand:hover {
+  color: var(--color-white);
+}
+
+.register-header__eyebrow {
+  color: var(--color-red-bright);
+  font-size: var(--fs-technical);
+  margin-bottom: 8px;
+}
+
+.register-header__title {
+  font-size: clamp(36px, 6vw, 76px);
+  color: var(--color-white);
+  margin-bottom: 16px;
+}
+
+.register-header__subheading {
+  color: var(--color-white-muted);
+  font-size: var(--fs-body);
+}
+
+.register-panel {
+  width: 100%;
+  max-width: 620px;
+  background: rgba(11, 11, 11, 0.7);
+  border: 1px solid rgba(215, 25, 32, 0.25);
+  backdrop-filter: blur(8px);
+  padding: clamp(24px, 4vw, 44px);
+}
+
+.reg-fee-badge {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 14px 18px;
+  margin-bottom: 28px;
+  background: rgba(215, 25, 32, 0.08);
+  border: 1px solid rgba(215, 25, 32, 0.3);
+}
+
+.reg-fee-badge__label {
+  color: var(--color-white-muted);
+  font-size: var(--fs-technical);
+}
+
+.reg-fee-badge__amount {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.4vw, 30px);
+  color: var(--color-white);
+}
+
+.reg-fee-badge__unit {
+  font-family: var(--font-technical);
+  font-size: 11px;
+  color: var(--color-white-muted);
+  letter-spacing: 0.05em;
+}
+
+.register-form-error {
+  color: var(--color-red-bright);
+  font-size: var(--fs-small);
+  background: rgba(215, 25, 32, 0.1);
+  border: 1px solid rgba(215, 25, 32, 0.35);
+  padding: 12px 14px;
+  margin-bottom: 20px;
+}
+
+/* ---------- form ---------- */
+
+.reg-form__group {
+  border: none;
+  padding: 0;
+  margin: 0 0 28px;
+}
+
+.reg-form__legend {
+  color: var(--color-red-bright);
+  font-size: var(--fs-technical);
+  margin-bottom: 16px;
+  padding: 0;
+}
+
+.reg-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.reg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.reg-field__label {
+  color: var(--color-white-muted);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.reg-field__input {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  padding: 12px 14px;
+  transition: border-color var(--duration-ui) ease, background var(--duration-ui) ease;
+}
+
+.reg-field__input:focus {
+  outline: none;
+  border-color: var(--color-red-primary);
+  background: rgba(215, 25, 32, 0.06);
+}
+
+.reg-field__input[aria-invalid="true"] {
+  border-color: var(--color-red-bright);
+}
+
+.reg-field__error {
+  color: var(--color-red-bright);
+  font-size: 12px;
+}
+
+.reg-submit-cta {
+  width: 100%;
+  padding: 16px 24px;
+  background: var(--color-red-primary);
+  color: var(--color-white);
+  border-radius: 3px;
+  font-size: var(--fs-button);
+  transition: background var(--duration-ui) ease, transform var(--duration-ui) ease,
+    opacity var(--duration-ui) ease;
+}
+
+.reg-submit-cta:hover:not(:disabled) {
+  background: var(--color-red-bright);
+  transform: scale(1.01);
+}
+
+.reg-submit-cta:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------- summary ---------- */
+
+.reg-summary__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.reg-summary__label {
+  color: var(--color-white-muted);
+  font-size: var(--fs-technical);
+}
+
+.reg-summary__value {
+  color: var(--color-white);
+  font-size: var(--fs-body);
+  text-align: right;
+}
+
+.reg-summary__divider {
+  height: 1px;
+  background: rgba(215, 25, 32, 0.3);
+  margin: 8px 0;
+}
+
+.reg-summary__row--total .reg-summary__label,
+.reg-summary__value--total {
+  color: var(--color-white);
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.2vw, 26px);
+}
+
+.reg-summary__actions {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reg-summary__back {
+  align-self: center;
+  color: var(--color-white-muted);
+  font-size: var(--fs-technical);
+  transition: color var(--duration-ui) ease;
+}
+
+.reg-summary__back:hover {
+  color: var(--color-white);
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 768px) {
+  /* Shrunk and pulled well clear of the header text column — on narrow
+     viewports the centered heading spans nearly the full width, so the
+     character has to live above/beside it rather than behind it. */
+  .register-character {
+    width: 30vw;
+    top: -7vh;
+    right: -3vw;
+    opacity: 0.35;
+  }
+
+  .reg-field-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .register-content {
+    padding-top: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .register-bg,
+  .register-web,
+  .register-character,
+  .register-panel {
+    opacity: 1;
+  }
+}

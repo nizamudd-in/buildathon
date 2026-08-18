@@ -1,10 +1,12 @@
-export default function HeroCTA({ ctaRef, label, onClick }) {
+import { Link } from "react-router-dom";
+
+export default function HeroCTA({ ctaRef, label, to }) {
   return (
-    <button ref={ctaRef} type="button" className="hero-cta" onClick={onClick}>
+    <Link ref={ctaRef} to={to} className="hero-cta">
       <span className="text-technical">{label}</span>
       <span className="hero-cta__arrow" aria-hidden="true">
         →
       </span>
-    </button>
+    </Link>
   );
 }

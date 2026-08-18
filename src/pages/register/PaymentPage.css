@@ -1,0 +1,159 @@
+.payment-page {
+  position: relative;
+  min-height: 100vh;
+  background: var(--color-bg-primary);
+  overflow: hidden;
+  padding-bottom: 80px;
+}
+
+.payment-page--loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-white-muted);
+}
+
+.payment-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.payment-upi-id {
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.payment-upi-id__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.payment-upi-id__value {
+  font-family: var(--font-technical);
+  font-size: clamp(15px, 1.6vw, 18px);
+  color: var(--color-white);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 10px 14px;
+  user-select: all;
+}
+
+.payment-copy-btn {
+  padding: 10px 16px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: var(--color-white);
+  font-size: 11px;
+  transition: border-color var(--duration-ui) ease, color var(--duration-ui) ease;
+}
+
+.payment-copy-btn:hover {
+  border-color: var(--color-red-bright);
+  color: var(--color-red-bright);
+}
+
+/* ---------- QR ---------- */
+
+.qr-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 28px;
+}
+
+.qr-panel__label {
+  color: var(--color-white);
+  font-size: var(--fs-technical);
+  letter-spacing: 0.1em;
+}
+
+.qr-panel__card {
+  background: #eef2ff; /* matches the supplied QR export's own light background */
+  padding: 16px;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px rgba(215, 25, 32, 0.3), 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* The QR image itself is never blurred/filtered/transformed — only sized. */
+.qr-panel__image {
+  display: block;
+  width: clamp(200px, 40vw, 260px);
+  height: auto;
+}
+
+.qr-panel__hint {
+  color: var(--color-white-muted);
+  font-size: var(--fs-small);
+}
+
+/* ---------- UPI deep-link CTA ---------- */
+
+.payment-upi-cta {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  margin-bottom: 32px;
+}
+
+/* ---------- UTR form ---------- */
+
+.utr-form {
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.utr-form__heading {
+  color: var(--color-white-muted);
+  font-size: var(--fs-technical);
+  margin-bottom: 12px;
+}
+
+/* ---------- pending / rejected states ---------- */
+
+.payment-pending,
+.payment-rejected {
+  text-align: center;
+}
+
+.payment-pending__title {
+  font-size: clamp(22px, 3vw, 32px);
+  color: var(--color-white);
+  margin-bottom: 12px;
+}
+
+.payment-pending__body {
+  color: var(--color-white-muted);
+  margin-bottom: 24px;
+}
+
+.payment-pending__status {
+  color: #f5a623;
+  letter-spacing: 0.08em;
+}
+
+.payment-rejected__title {
+  font-size: clamp(22px, 3vw, 32px);
+  color: var(--color-red-bright);
+  margin-bottom: 12px;
+}
+
+.payment-rejected__body {
+  color: var(--color-white-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .register-bg,
+  .payment-panel,
+  .qr-panel,
+  .payment-upi-id,
+  .payment-upi-cta,
+  .utr-form {
+    opacity: 1;
+  }
+}

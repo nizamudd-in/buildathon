@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import NavItem from "./NavItem";
@@ -45,15 +46,9 @@ export default function Navigation({ ready, onPlaceholderAction }) {
             >
               {navigation.login.label}
             </button>
-            <button
-              type="button"
-              className="nav__register text-technical"
-              onClick={() =>
-                onPlaceholderAction(`${navigation.primaryCTA.label} opens soon`)
-              }
-            >
+            <Link to="/register" className="nav__register text-technical">
               {navigation.primaryCTA.label}
-            </button>
+            </Link>
             <button
               type="button"
               className="nav__toggle"
