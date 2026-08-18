@@ -40,7 +40,7 @@ export default function PrizesSection({ onPlaceholderAction }) {
       <div className="prizes-inner">
         <header className="prizes-header" ref={headerRef}>
           <p className="prizes-label text-technical" aria-hidden="true">
-            // REWARDS & BOUNTIES
+            // 06 — REWARDS & BOUNTIES
           </p>
           <h2 className="prizes-heading text-display">PRIZES</h2>
         </header>

@@ -1,5 +1,5 @@
 // ============================================================
-// BUILTATHON 2026 — Centralized Event Data
+// BUILTATHON 2026 — Centralized Event Data (E-CELL BIET)
 // All sections import from this single source of truth.
 // DO NOT hardcode values in individual components.
 // ============================================================
@@ -12,8 +12,8 @@ export const event = {
   registrationFee: 100, // ₹ per team — confirmed
   currency: "INR",
   paymentMethod: "UPI",
-  paymentUpiId: "tanmaych1105@oksbi", // confirmed — do not change from the frontend
-  maxTeamSize: 4, // leader + up to 3 additional members — no official limit confirmed elsewhere, adjust here if one is set
+  paymentUpiId: "tanmaych1105@oksbi", // confirmed
+  maxTeamSize: 4,
 };
 
 export const hero = {
@@ -21,18 +21,21 @@ export const hero = {
   title: "BUILTATHON",
   year: "2026",
   tagline: "BUILD. CONNECT. IMPACT.",
-  primaryCTA: "REGISTER",
+  primaryCTA: "REGISTER YOUR TEAM",
+  secondaryCTA: "EXPLORE THE MISSION",
 };
 
 export const navigation = {
   items: [
     { label: "MISSION", href: "#mission" },
     { label: "TRACKS", href: "#powers" },
+    { label: "TEAM", href: "#earth001" },
+    { label: "TIMELINE", href: "#timeline" },
+    { label: "JUDGES", href: "#judges" },
     { label: "PRIZES", href: "#prizes" },
-    { label: "ABOUT", href: "#about" },
   ],
   login: { label: "LOGIN", href: "#login" },
-  primaryCTA: { label: "REGISTER", href: "#register" },
+  primaryCTA: { label: "REGISTER", href: "/register" },
 };
 
 // ---- PRIZES (confirmed, do not modify) ----
@@ -47,7 +50,7 @@ export function formatPrize(amount) {
   return `₹${amount.toLocaleString("en-IN")}`;
 }
 
-// ---- TRACKS (use TBD where reference is unclear) ----
+// ---- TRACKS (8 tracks per specification) ----
 export const tracks = [
   {
     id: "mind",
@@ -56,7 +59,7 @@ export const tracks = [
     description:
       "Build intelligent solutions using machine learning, deep learning, and AI to solve real-world problems.",
     icon: "🧠",
-    accent: "#d71920",
+    accent: "#E31B23",
   },
   {
     id: "energy",
@@ -123,36 +126,60 @@ export const tracks = [
   },
 ];
 
-// ---- TIMELINE ----
+// ---- TIMELINE (7 milestones per specification #10) ----
 export const timeline = [
   {
     id: "registration",
     label: "REGISTRATION",
-    sublabel: "Open to all teams",
+    sublabel: "Open to all student & innovator teams",
     status: "active",
+  },
+  {
+    id: "team_formation",
+    label: "TEAM FORMATION",
+    sublabel: "Assemble your squad & cross-domain talent",
+    status: "upcoming",
   },
   {
     id: "build",
     label: "BUILD",
-    sublabel: "48 hours of creation",
+    sublabel: "48 continuous hours of creation",
+    status: "upcoming",
+  },
+  {
+    id: "submission",
+    label: "SUBMISSION",
+    sublabel: "Code & project artifact submission window",
     status: "upcoming",
   },
   {
     id: "pitch",
     label: "PITCH",
-    sublabel: "Present to judges",
+    sublabel: "Live demo & deck presentation",
+    status: "upcoming",
+  },
+  {
+    id: "judging",
+    label: "JUDGING",
+    sublabel: "Expert panel evaluation & scoring",
+    status: "upcoming",
+  },
+  {
+    id: "results",
+    label: "RESULTS",
+    sublabel: "Winner ceremony & bounty rewards",
     status: "upcoming",
   },
 ];
 
-// ---- JUDGES (real data only — none confirmed yet) ----
+// ---- JUDGES (real data only — empty array uses ANNOUNCING SOON per spec) ----
 export const judges = [];
 
-// ---- TEAM ROLES (for Earth-001 section) ----
+// ---- TEAM ROLES (for Earth-001 / Assemble Team section) ----
 export const teamRoles = [
-  { id: "ai", label: "AI", sublabel: "ML/ML Engineer", icon: "🧠" },
-  { id: "code", label: "CODE", sublabel: "Developer", icon: "💻" },
-  { id: "product", label: "PRODUCT", sublabel: "Manager", icon: "📋" },
-  { id: "design", label: "DESIGN", sublabel: "UI/UX", icon: "🎨" },
-  { id: "vision", label: "VISION", sublabel: "FinTech", icon: "👁" },
+  { id: "ai", label: "AI", sublabel: "ML / Data Engineer", icon: "🧠" },
+  { id: "code", label: "CODE", sublabel: "Full-Stack Developer", icon: "💻" },
+  { id: "product", label: "PRODUCT", sublabel: "Product Manager", icon: "📋" },
+  { id: "design", label: "DESIGN", sublabel: "UI/UX Specialist", icon: "🎨" },
+  { id: "vision", label: "VISION", sublabel: "Entrepreneur / FinTech", icon: "👁" },
 ];

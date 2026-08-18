@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { Link } from "react-router-dom";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -8,7 +9,7 @@ import "./FinalCTASection.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function FinalCTASection({ onPlaceholderAction }) {
+export default function FinalCTASection() {
   const sectionRef = useRef(null);
   const contentRef = useRef(null);
   const characterRef = useRef(null);
@@ -57,7 +58,7 @@ export default function FinalCTASection({ onPlaceholderAction }) {
       <div className="final-cta-inner">
         <div className="final-cta-content" ref={contentRef}>
           <p className="final-cta-label text-technical" aria-hidden="true">
-            // ARE YOU READY?
+            // 07 — ENTER THE BUILD
           </p>
           <h2 className="final-cta-heading text-display">
             BUILD THE FUTURE.
@@ -66,27 +67,26 @@ export default function FinalCTASection({ onPlaceholderAction }) {
           </h2>
 
           <p className="final-cta-sub text-body">
-            48 Hours. Infinite Possibilities. Assembles your team and make your impact.
+            48 Hours. Infinite Possibilities. Assemble your team and make your impact.
           </p>
 
           <div className="final-cta-action-wrap">
-            <button
-              type="button"
+            <Link
+              to="/register"
               className="final-cta-btn text-technical"
-              onClick={() => onPlaceholderAction?.(`REGISTER TEAM — ₹${event.registrationFee} / TEAM`)}
             >
               REGISTER NOW — ₹{event.registrationFee} / TEAM
               <span className="final-cta-btn__arrow" aria-hidden="true">→</span>
-            </button>
+            </Link>
           </div>
 
           <div className="final-cta-meta text-technical" aria-hidden="true">
-            <span>E-CELL BIET</span> · <span>BUILTATHON {event.year}</span> · <span>₹{event.registrationFee} PER TEAM</span>
+            <span>{event.organization}</span> · <span>BUILTATHON {event.year}</span> · <span>₹{event.registrationFee} PER TEAM</span>
           </div>
         </div>
       </div>
 
-      {/* ---- Spider-Man character (No Way Home pose) ---- */}
+      {/* ---- Spider-Man mascot artwork ---- */}
       <div className="final-cta-character" ref={characterRef} aria-hidden="true">
         <img
           src="/images/spiderman/finalcta-no-way-home.png"

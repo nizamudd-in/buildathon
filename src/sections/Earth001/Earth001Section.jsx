@@ -113,7 +113,7 @@ export default function Earth001Section({ onPlaceholderAction }) {
         {/* Top-left heading */}
         <header className="earth001-header" ref={headingRef}>
           <p className="earth001-label text-technical" aria-hidden="true">
-            // 03 — TEAM SECTION
+            // 03 — ASSEMBLE YOUR TEAM
           </p>
           <h2 className="earth001-heading text-display">
             NO HERO BUILDS ALONE.

@@ -1,0 +1,33 @@
+.ecell-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  user-select: none;
+}
+
+.ecell-logo-img {
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.ecell-logo-wrap--small .ecell-logo-img {
+  width: 140px;
+}
+
+.ecell-logo-wrap--medium .ecell-logo-img {
+  width: 180px;
+}
+
+.ecell-logo-wrap--large .ecell-logo-img {
+  width: 240px;
+}
+
+@media (max-width: 768px) {
+  .ecell-logo-wrap--medium .ecell-logo-img {
+    width: 150px;
+  }
+  
+  .ecell-logo-wrap--large .ecell-logo-img {
+    width: 190px;
+  }
+}

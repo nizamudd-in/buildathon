@@ -1,35 +1,36 @@
 :root {
-  /* color system — docs/02-DESIGN.md */
+  /* E-CELL BIET × BUILTATHON Color System */
   --color-bg-primary: #050505;
-  --color-bg-secondary: #0b0b0b;
-  --color-red-deep: #65090c;
-  --color-red-primary: #d71920;
-  --color-red-bright: #ff2a32;
+  --color-bg-secondary: #0b0b0d;
+  --color-red-deep: #5c0a0e;
+  --color-red-primary: #e31b23;
+  --color-red-bright: #ff2633;
   --color-white: #f5f5f5;
-  --color-white-muted: #b8b8b8;
-  --color-gray-technical: #666666;
+  --color-white-muted: #d0d0d0;
+  --color-gray-technical: #8a8a8a;
+  --color-border-subtle: rgba(255, 255, 255, 0.08);
   --color-hud-cyan: #63c8d6;
 
-  /* typography */
+  /* Typography */
   --font-display: "Anton", "Arial Narrow", sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
   --font-technical: "JetBrains Mono", "Courier New", monospace;
 
-  /* type scale — clamp(min, preferred, max) */
-  --fs-hero-title: clamp(64px, 13vw, 220px);
-  --fs-section-title: clamp(40px, 8vw, 140px);
-  --fs-subheading: clamp(20px, 2.2vw, 40px);
-  --fs-body: clamp(15px, 1.1vw, 20px);
-  --fs-small: clamp(12px, 0.9vw, 16px);
+  /* Type Scale */
+  --fs-hero-title: clamp(64px, 12vw, 200px);
+  --fs-section-title: clamp(36px, 7vw, 120px);
+  --fs-subheading: clamp(18px, 2vw, 36px);
+  --fs-body: clamp(14px, 1.05vw, 18px);
+  --fs-small: clamp(12px, 0.9vw, 15px);
   --fs-technical: clamp(10px, 0.8vw, 13px);
   --fs-nav: clamp(11px, 0.8vw, 14px);
   --fs-button: clamp(12px, 0.9vw, 14px);
 
-  /* spacing */
+  /* Spacing */
   --page-margin: clamp(20px, 5vw, 96px);
-  --content-max-width: 1700px;
+  --content-max-width: 1600px;
 
-  /* z-index scale — docs/05-COMPONENTS.md */
+  /* Z-Index Scale */
   --z-background: 0;
   --z-atmosphere: 1;
   --z-environment: 2;
@@ -41,15 +42,8 @@
   --z-navigation: 50;
   --z-overlay: 100;
 
-  /* motion */
+  /* Motion */
   --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
   --duration-ui: 0.35s;
   --duration-micro: 0.25s;
 }
-
-/* breakpoints (referenced in comments, used directly in media queries)
-   1440px+  large desktop
-   1024px   desktop/tablet
-   768px    tablet
-   480px    mobile
-*/

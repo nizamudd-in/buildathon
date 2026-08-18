@@ -4,12 +4,12 @@ import { initJudgesAnimation } from "../../animations/judges";
 import { judges as judgeData } from "../../data/event";
 import "./JudgesSection.css";
 
-// If real event judge data is empty, use clearly marked placeholders (never invent names!)
+// Elegant "ANNOUNCING SOON" judge card placeholders (requirement #11)
 const defaultJudgePlaceholders = [
-  { id: "j1", name: "TBD / ANNOUNCING SOON", role: "Industry Expert", track: "AI & ML" },
-  { id: "j2", name: "TBD / ANNOUNCING SOON", role: "Venture Capitalist", track: "FinTech" },
-  { id: "j3", name: "TBD / ANNOUNCING SOON", role: "Tech Lead / Architect", track: "Software" },
-  { id: "j4", name: "TBD / ANNOUNCING SOON", role: "Founder / Entrepreneur", track: "Open Track" },
+  { id: "j1", name: "ANNOUNCING SOON", role: "AI & ML Industry Expert", track: "MIND TRACK" },
+  { id: "j2", name: "ANNOUNCING SOON", role: "Venture Capital Partner", track: "FINTECH TRACK" },
+  { id: "j3", name: "ANNOUNCING SOON", role: "Principal Tech Architect", track: "SOFTWARE TRACK" },
+  { id: "j4", name: "ANNOUNCING SOON", role: "E-CELL BIET Advisor / Founder", track: "OPEN INNOVATION" },
 ];
 
 export default function JudgesSection({ onPlaceholderAction }) {
@@ -46,9 +46,14 @@ export default function JudgesSection({ onPlaceholderAction }) {
   }, { dependencies: [activeIndex] });
 
   return (
-    <div className="judges-container">
+    <section id="judges" className="judges-container">
       <div className="judges-top">
-        <h3 className="judges-title text-display">JUDGE SELECTION</h3>
+        <header className="judges-header">
+          <p className="judges-label text-technical" aria-hidden="true">
+            // 05 — JUDGE SELECTION
+          </p>
+          <h3 className="judges-title text-display">JUDGE SELECTION</h3>
+        </header>
         <div className="judges-controls">
           <button
             type="button"
@@ -80,7 +85,7 @@ export default function JudgesSection({ onPlaceholderAction }) {
             >
               <div className="judge-card__portrait">
                 <div className="judge-card__avatar-placeholder">
-                  <span className="judge-card__icon text-technical">⚙️</span>
+                  <span className="judge-card__icon text-technical">✦</span>
                 </div>
                 <div className="judge-card__overlay" />
               </div>
@@ -93,6 +98,6 @@ export default function JudgesSection({ onPlaceholderAction }) {
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 }

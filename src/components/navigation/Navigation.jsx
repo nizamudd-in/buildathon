@@ -4,6 +4,7 @@ import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import NavItem from "./NavItem";
 import MobileMenu from "./MobileMenu";
+import EcellLogo from "../global/EcellLogo";
 import { navigation, event } from "../../data/event";
 import "./Navigation.css";
 
@@ -28,21 +29,28 @@ export default function Navigation({ ready, onPlaceholderAction }) {
     <>
       <header className="nav" ref={navRef}>
         <div className="nav__inner">
-          <a href="#hero" className="nav__brand text-display">
-            {event.name}
+          {/* Left brand block: E-CELL BIET logo | BUILTATHON 2026 */}
+          <a href="#hero" className="nav__brand-link" aria-label="E-CELL BIET BUILTATHON 2026 Home">
+            <EcellLogo size="small" />
+            <span className="nav__brand-divider" aria-hidden="true">|</span>
+            <span className="nav__brand-event text-display">
+              {event.name} <span className="nav__brand-year">{event.year}</span>
+            </span>
           </a>
 
+          {/* Center navigation */}
           <nav className="nav__center" aria-label="Primary">
             {navigation.items.map((item) => (
               <NavItem key={item.label} {...item} />
             ))}
           </nav>
 
+          {/* Right action CTAs */}
           <div className="nav__right">
             <button
               type="button"
               className="nav__login text-technical"
-              onClick={() => onPlaceholderAction(`${navigation.login.label} — coming soon`)}
+              onClick={() => onPlaceholderAction?.(`${navigation.login.label} — coming soon`)}
             >
               {navigation.login.label}
             </button>
@@ -69,7 +77,7 @@ export default function Navigation({ ready, onPlaceholderAction }) {
         items={navigation.items}
         login={navigation.login}
         onClose={() => setMenuOpen(false)}
-        onLoginClick={() => onPlaceholderAction(`${navigation.login.label} — coming soon`)}
+        onLoginClick={() => onPlaceholderAction?.(`${navigation.login.label} — coming soon`)}
       />
     </>
   );

@@ -3,9 +3,11 @@
   inset: 0;
   z-index: calc(var(--z-overlay) + 1);
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-  background-color: #000000; /* Deep black background */
+  gap: 24px;
+  background-color: #000000;
   opacity: 1;
   transition: opacity 0.3s ease;
   overflow: hidden;
@@ -14,6 +16,37 @@
 .loading-screen--hidden {
   opacity: 0;
   pointer-events: none;
+}
+
+.loading-screen__brand-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.loading-screen__title {
+  font-size: clamp(24px, 4vw, 48px);
+  color: var(--color-white);
+  letter-spacing: 0.05em;
+}
+
+.loading-screen__year {
+  color: var(--color-red-primary);
+}
+
+.loading-screen__status {
+  font-size: var(--fs-technical);
+  color: var(--color-gray-technical);
+  letter-spacing: 0.2em;
+  animation: loadingPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes loadingPulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
 }
 
 /* Styling for the container */
@@ -25,9 +58,9 @@
 
 /* Styling for the changing logos */
 #spider-symbol {
-  max-width: 350px; /* Adjusted slightly larger for the high-res images */
+  max-width: 280px;
   height: auto;
-  max-height: 80vh; /* Prevents taller logos from stretching off-screen */
+  max-height: 50vh;
   object-fit: contain;
-  will-change: src; /* Optimizes performance during rapid image swapping */
+  will-change: src;
 }

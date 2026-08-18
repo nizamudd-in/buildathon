@@ -58,7 +58,7 @@ export default function TimelineSection({ onPlaceholderAction }) {
       <div className="timeline-inner">
         <header className="timeline-header">
           <p className="timeline-label text-technical" aria-hidden="true">
-            // 04 — MISSION TIMELINE
+            // 04 — THE TIMELINE
           </p>
           <h2 className="timeline-heading text-display">TIMELINE</h2>
         </header>

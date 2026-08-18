@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import EcellLogo from "../global/EcellLogo";
+import { event } from "../../data/event";
 import "./LoadingScreen.css";
 
 const spiderImages = [
@@ -40,6 +42,14 @@ export default function LoadingScreen({ progress, visible }) {
       role="status"
       aria-live="polite"
     >
+      <div className="loading-screen__brand-block">
+        <EcellLogo size="medium" />
+        <h1 className="loading-screen__title text-display">
+          {event.name} <span className="loading-screen__year">{event.year}</span>
+        </h1>
+        <p className="loading-screen__status text-technical">INITIALIZING...</p>
+      </div>
+
       <div id="loading-container">
         <img
           id="spider-symbol"

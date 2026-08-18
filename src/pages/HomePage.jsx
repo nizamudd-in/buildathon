@@ -10,6 +10,7 @@ import Earth001Section from "../sections/Earth001/Earth001Section";
 import TimelineSection from "../sections/Timeline/TimelineSection";
 import PrizesSection from "../sections/Prizes/PrizesSection";
 import FinalCTASection from "../sections/FinalCTA/FinalCTASection";
+import Footer from "../components/global/Footer";
 import { usePlaceholderAction } from "../hooks/usePlaceholderAction";
 
 export default function HomePage() {
@@ -50,6 +51,8 @@ export default function HomePage() {
         <PrizesSection onPlaceholderAction={trigger} />
         <FinalCTASection onPlaceholderAction={trigger} />
       </main>
+
+      <Footer />
 
       <PlaceholderNotice message={message} />
     </>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 140" fill="none">
+  <defs>
+    <linearGradient id="ecellGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF2633" />
+      <stop offset="100%" stop-color="#E31B23" />
+    </linearGradient>
+    <linearGradient id="silverTech" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#D0D0D0" />
+    </linearGradient>
+    <filter id="logoShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#E31B23" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  
+  <!-- Emblem: Futuristic Tech / Circuit 'E' -->
+  <g filter="url(#logoShadow)">
+    <!-- Outer Octagonal Shield Frame -->
+    <path d="M25 15 L75 15 L95 35 L95 105 L75 125 L25 125 L5 105 L5 35 Z" stroke="url(#ecellGlow)" stroke-width="4" fill="#0A0A0D"/>
+    
+    <!-- Stylized Circuit 'E' Symbol -->
+    <path d="M25 35 H75 M25 70 H65 M25 105 H75 M25 35 V105" stroke="url(#silverTech)" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+    
+    <!-- Circuit Nodes -->
+    <circle cx="75" cy="35" r="5" fill="#FF2633"/>
+    <circle cx="65" cy="70" r="5" fill="#FF2633"/>
+    <circle cx="75" cy="105" r="5" fill="#FF2633"/>
+    
+    <!-- Tech Accent Diagonal Lines -->
+    <line x1="12" y1="22" x2="22" y2="12" stroke="#E31B23" stroke-width="2"/>
+    <line x1="88" y1="118" x2="78" y2="128" stroke="#E31B23" stroke-width="2"/>
+  </g>
+
+  <!-- Brand Typography: E-CELL BIET -->
+  <text x="120" y="62" font-family="'Anton', 'Arial Black', sans-serif" font-size="42" font-weight="900" fill="url(#silverTech)" letter-spacing="2">E-CELL</text>
+  <text x="120" y="105" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="28" font-weight="700" fill="#E31B23" letter-spacing="6">BIET</text>
+  
+  <!-- Subtitle Tagline Badge -->
+  <rect x="235" y="82" width="130" height="22" rx="3" fill="#181820" stroke="#E31B23" stroke-width="1"/>
+  <text x="300" y="97" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" fill="#F5F5F5" text-anchor="middle" letter-spacing="1">IGNITE . BUILD</text>
+</svg>

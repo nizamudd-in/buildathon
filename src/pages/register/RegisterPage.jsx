@@ -6,6 +6,7 @@ import RegistrationSummary from "./components/RegistrationSummary";
 import { initRegisterAnimation } from "../../animations/register";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { createRegistration, ApiError } from "../../lib/api";
+import EcellLogo from "../../components/global/EcellLogo";
 import { event } from "../../data/event";
 import "./RegisterPage.css";
 
@@ -104,10 +105,10 @@ export default function RegisterPage() {
 
       <div className="register-content">
         <header className="register-header">
-          <Link to="/" className="register-header__brand text-display">
-            {event.name}
+          <Link to="/" className="register-header__brand-link">
+            <EcellLogo size="medium" />
           </Link>
-          <p className="register-header__eyebrow text-technical">{event.organization}</p>
+          <p className="register-header__eyebrow text-technical">{event.organization} PRESENTS</p>
           <h1 className="register-header__title text-display">ASSEMBLE YOUR TEAM</h1>
           <p className="register-header__subheading">
             Register your team for {event.name} {event.year}.

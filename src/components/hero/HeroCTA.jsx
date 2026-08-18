@@ -1,12 +1,17 @@
 import { Link } from "react-router-dom";
 
-export default function HeroCTA({ ctaRef, label, to }) {
+export default function HeroCTA({ ctaRef, primaryLabel = "REGISTER YOUR TEAM", secondaryLabel = "EXPLORE THE MISSION" }) {
   return (
-    <Link ref={ctaRef} to={to} className="hero-cta">
-      <span className="text-technical">{label}</span>
-      <span className="hero-cta__arrow" aria-hidden="true">
-        →
-      </span>
-    </Link>
+    <div ref={ctaRef} className="hero-cta-group">
+      <Link to="/register" className="hero-cta hero-cta--primary">
+        <span className="text-technical">{primaryLabel}</span>
+        <span className="hero-cta__arrow" aria-hidden="true">
+          →
+        </span>
+      </Link>
+      <a href="#mission" className="hero-cta hero-cta--secondary text-technical">
+        {secondaryLabel}
+      </a>
+    </div>
   );
 }
